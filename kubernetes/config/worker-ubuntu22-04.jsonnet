@@ -26,7 +26,7 @@ local topology = import 'topology.libsonnet';
       cacheReplacementPolicy: 'LEAST_RECENTLY_USED',
     },
     runners: [{
-      endpoint: { address: 'unix:///worker/runner' },
+      endpoint: { address: '127.0.0.1:50051' },
       concurrency: 8,
       platform: {
         properties: [
