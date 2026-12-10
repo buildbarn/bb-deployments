@@ -41,34 +41,15 @@ def _simpledash_jsonnet_to_json_rule_impl(ctx, **kwargs):
 
     config_file = ctx.file._config_src
     dashboard_srcs = ctx.files.srcs
-    dashboards_file = ctx.actions.declare_file(
-        "dashboards.libsonnet",
-    )
-
-    # Construct file "dashboards.libsonnet" which acts as a build entrypoint,
-    # and ensures that the dashboards can see config.libsonnet.
-    dashboards_import_statements = " +\n".join(["  (import '%s')" % dashboard.path for dashboard in ctx.files.srcs])
-    dashboards_file_content = """local dashboards = (
-%s +
-  (import '%s')
-).dashboards;
-
-{
-  [dashboardName]: dashboards[dashboardName]
-  for dashboardName in std.objectFields(dashboards)
-}
-""" % (dashboards_import_statements, config_file.path)
-
-    ctx.actions.write(
-        output = dashboards_file,
-        content = dashboards_file_content,
-    )
+    dashboards_file = ctx.file._dashboards_file
+    rules_file = ctx.file._rules_file
 
     args = ctx.actions.args()
     args.add_all([
         ctx.executable._jsonnet.path,
         out_dir.path,
         dashboards_file.path,
+        rules_file.path,
     ])
     args.add_all(
         ctx.files.imports,
@@ -82,6 +63,7 @@ def _simpledash_jsonnet_to_json_rule_impl(ctx, **kwargs):
             ctx.executable._jsonnet,
             config_file,
             dashboards_file,
+            rules_file,
         ] + dashboard_srcs + ctx.files._lib_srcs + ctx.files.imports,
         outputs = [out_dir],
         arguments = [args],
@@ -101,8 +83,27 @@ simpledash_jsonnet_to_json = rule(
         "_jsonnetfile_lock": attr.label(default = "jsonnetfile.lock.json", allow_single_file = True, cfg = "exec"),
         "_jsonnet_script": attr.label(default = ":run_jsonnet", executable = True, cfg = "exec"),
         "_config_src": attr.label(default = "config.libsonnet", allow_single_file = True),
-        "_lib_srcs": attr.label_list(default = ["lib/grpc.libsonnet", "lib/simpledash.libsonnet"], allow_files = True),
+        "_lib_srcs": attr.label_list(default = ["lib/grpc.libsonnet", "lib/simpledash.libsonnet", "dashboards/dashboards.libsonnet", "mixin.libsonnet"], allow_files = True),
+        "_dashboards_file": attr.label(default = "lib/dashboards.jsonnet", allow_single_file = True),
+        "_rules_file": attr.label(default = "lib/rules.jsonnet", allow_single_file = True),
         "srcs": attr.label_list(mandatory = True, allow_files = True),
         "imports": attr.label_list(allow_files = True),
+    },
+)
+
+def _libsonnet_imports_file(ctx):
+    out = ctx.actions.declare_file(ctx.label.name + ".libsonnet")
+    imports = [
+        "(import '%s')" % src.basename
+        for src in ctx.files.srcs
+    ]
+    ctx.actions.write(out, " +\n".join(imports) + "\n")
+    return DefaultInfo(files = depset([out]))
+
+libsonnet_imports_file = rule(
+    doc = "Generates a Libsonnet file that imports a list of files.",
+    implementation = _libsonnet_imports_file,
+    attrs = {
+        "srcs": attr.label_list(mandatory = True, allow_files = True),
     },
 )
