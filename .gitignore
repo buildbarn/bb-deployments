@@ -12,3 +12,6 @@
 /kubernetes/kubeconfig.yaml
 
 .vscode/settings.json
+
+# Ignore downloaded dependencies by jb
+/monitoring-mixin/vendor/
