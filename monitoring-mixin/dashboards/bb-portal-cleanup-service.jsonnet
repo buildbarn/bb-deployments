@@ -17,7 +17,7 @@ local services = [
 ];
 
 {
-  dashboards+:: {
+  grafanaDashboards+:: {
     'bb-portal-cleanup-service.json': simpledash.dashboard(
       title='BB Portal Cleanup Service',
       templates=[],

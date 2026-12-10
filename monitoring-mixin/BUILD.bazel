@@ -1,0 +1,70 @@
+load("@aspect_bazel_lib//lib:write_source_files.bzl", "write_source_file")
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load("simpledash.bzl", "jb_library", "libsonnet_imports_file", "simpledash_jsonnet_to_json")
+
+sh_binary(
+    name = "run_jb",
+    srcs = ["run_jb.sh"],
+    # This tool is only used during build-time for rule jb_library.
+    tags = ["manual"],
+)
+
+sh_binary(
+    name = "run_jsonnet",
+    srcs = ["run_jsonnet.sh"],
+    # This tool is only used during build-time for rule simpledash_jsonnet_to_json.
+    tags = ["manual"],
+)
+
+jb_library(
+    name = "grafonnet",
+    jsonnetfile = "jsonnetfile.json",
+    jsonnetfile_lock = "jsonnetfile.lock.json",
+)
+
+DASHBOARDS = [
+    "dashboards/bb-portal-cleanup-service.jsonnet",
+    "dashboards/bb-portal-overview.jsonnet",
+    "dashboards/bb-scheduler.jsonnet",
+    "dashboards/blobaccess.jsonnet",
+    "dashboards/buildexecutor.jsonnet",
+    "dashboards/centralized-storage.jsonnet",
+    "dashboards/eviction-sets.jsonnet",
+    "dashboards/fuse.jsonnet",
+    "dashboards/grpc-clients.jsonnet",
+    "dashboards/grpc-servers.jsonnet",
+]
+
+RULES = [
+    "rules/recording-rules.libsonnet",
+]
+
+# Creates "dashboards/dashboards.libsonnet" which packages all dashboard files
+libsonnet_imports_file(
+    name = "dashboards_libsonnet",
+    srcs = DASHBOARDS,
+)
+
+write_source_file(
+    name = "write_dashboard_imports",
+    in_file = ":dashboards_libsonnet",
+    out_file = "dashboards/dashboards.libsonnet",
+)
+
+# Creates "dashboards/dashboards.libsonnet" which packages all rules files
+libsonnet_imports_file(
+    name = "recording_rules_libsonnet",
+    srcs = RULES,
+)
+
+write_source_file(
+    name = "write_rule_imports",
+    in_file = ":recording_rules_libsonnet",
+    out_file = "rules/rules.libsonnet",
+)
+
+simpledash_jsonnet_to_json(
+    name = "dashboards_rules",
+    srcs = DASHBOARDS + RULES,
+    imports = [":grafonnet"],
+)

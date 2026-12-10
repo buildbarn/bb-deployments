@@ -13,7 +13,7 @@ local prettifyPlatform(expr) =
   );
 
 {
-  dashboards+:: {
+  grafanaDashboards+:: {
     'bb-scheduler.json': simpledash.dashboard(
       title='BB Scheduler',
       templates=[

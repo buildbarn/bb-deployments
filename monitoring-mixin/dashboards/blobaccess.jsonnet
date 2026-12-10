@@ -12,7 +12,7 @@ local show_row(title, create_graph) =
   );
 
 {
-  dashboards+:: {
+  grafanaDashboards+:: {
     'blobaccess.json': simpledash.dashboard(
       title='BlobAccess',
       templates=[
