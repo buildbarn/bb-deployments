@@ -13,5 +13,5 @@
 
 .vscode/settings.json
 
-# Ignore downloaded dependencies by jb
+# Ignore downloaded dependencies by jb.
 /monitoring-mixin/vendor/

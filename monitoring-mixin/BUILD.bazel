@@ -46,25 +46,25 @@ libsonnet_imports_file(
 )
 
 write_source_file(
-    name = "write_dashboard_imports",
+    name = "write_dashboards_libsonnet",
     in_file = ":dashboards_libsonnet",
     out_file = "dashboards/dashboards.libsonnet",
 )
 
-# Creates "dashboards/dashboards.libsonnet" which packages all rules files
+# Creates "rules/rules.libsonnet" which packages all rules files
 libsonnet_imports_file(
-    name = "recording_rules_libsonnet",
+    name = "rules_libsonnet",
     srcs = RULES,
 )
 
 write_source_file(
-    name = "write_rule_imports",
-    in_file = ":recording_rules_libsonnet",
+    name = "write_rules_libsonnet",
+    in_file = ":rules_libsonnet",
     out_file = "rules/rules.libsonnet",
 )
 
 simpledash_jsonnet_to_json(
-    name = "dashboards_rules",
+    name = "monitoring-mixin",
     srcs = DASHBOARDS + RULES,
     imports = [":grafonnet"],
 )
