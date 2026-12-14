@@ -11,7 +11,7 @@ Bazel build rules are provided that convert them to JSON. Building all
 of the Grafana dashboards and rules is as simple as running:
 
 ```
-bazel build //monitoring-mixin:dashboards_rules
+bazel build //monitoring-mixin:monitoring-mixin
 ```
 
 Alternatively, they can be built using `jsonnet` and [Jsonnet
