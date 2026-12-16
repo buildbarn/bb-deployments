@@ -5,8 +5,8 @@ local show_row(title, create_graph) =
     title=title,
     panels=[
       create_graph('Action Cache', 'ac', 1 / 4),
-      create_graph('Content Addressable Storage', 'cas', 1 / 4),
-      create_graph('Indirect Content Addressable Storage', 'icas', 1 / 4),
+      create_graph('Chunk Storage', 'cs', 1 / 4),
+      create_graph('Chunk Mapping Storage', 'cms', 1 / 4),
       create_graph('Initial Size Class Cache', 'iscc', 1 / 4),
     ]
   );
@@ -23,14 +23,14 @@ local show_row(title, create_graph) =
           selectionStyle=simpledash.selectSingleWithDefault('grpc'),
         ),
         simpledash.template(
-          name='cas_backend_type',
-          query='label_values(backend_type_kubernetes_service_operation_storage_type:buildbarn_blobstore_blob_access_operations_started:irate1m{storage_type="cas"}, backend_type)',
+          name='cs_backend_type',
+          query='label_values(backend_type_kubernetes_service_operation_storage_type:buildbarn_blobstore_blob_access_operations_started:irate1m{storage_type="cs"}, backend_type)',
           label='Content Addressable Storage backend type',
           selectionStyle=simpledash.selectSingleWithDefault('grpc'),
         ),
         simpledash.template(
-          name='icas_backend_type',
-          query='label_values(backend_type_kubernetes_service_operation_storage_type:buildbarn_blobstore_blob_access_operations_started:irate1m{storage_type="icas"}, backend_type)',
+          name='cms_backend_type',
+          query='label_values(backend_type_kubernetes_service_operation_storage_type:buildbarn_blobstore_blob_access_operations_started:irate1m{storage_type="cms"}, backend_type)',
           label='Indirect Content Addressable Storage backend type',
           selectionStyle=simpledash.selectSingleWithDefault('grpc'),
         ),

@@ -1,6 +1,6 @@
 local simpledash = import '../lib/simpledash.libsonnet';
 
-local storageTypes = ['ac', 'cas', 'icas', 'iscc'];
+local storageTypes = ['ac', 'cs', 'cms', 'iscc'];
 
 local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
   simpledash.row(
