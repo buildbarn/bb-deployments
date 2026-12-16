@@ -52,32 +52,32 @@
             record: 'kubernetes_shard_storage_type:buildbarn_blobstore_old_current_new_location_blob_map_last_removed_old_block_insertion_time_seconds:min',
           },
           {
-            expr: 'sum(irate(buildbarn_blobstore_hashing_key_location_map_get_attempts_count{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (storage_type, outcome)',
-            record: 'outcome_storage_type:buildbarn_blobstore_hashing_key_location_map_get_attempts_count:irate1m',
+            expr: 'sum(irate(buildbarn_lossymap_hash_map_get_attempts_count{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (name, outcome)',
+            record: 'outcome_name:buildbarn_lossymap_hash_map_get_attempts_count:irate1m',
           },
           {
-            expr: 'sum(irate(buildbarn_blobstore_hashing_key_location_map_get_too_many_attempts_total{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (storage_type)',
-            record: 'storage_type:buildbarn_blobstore_hashing_key_location_map_get_too_many_attempts:irate1m',
+            expr: 'sum(irate(buildbarn_lossymap_hash_map_get_too_many_attempts_total{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (name)',
+            record: 'name:buildbarn_lossymap_hash_map_get_too_many_attempts:irate1m',
           },
           {
-            expr: 'sum(irate(buildbarn_blobstore_hashing_key_location_map_get_attempts_bucket{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (le, storage_type)',
-            record: 'le_storage_type:buildbarn_blobstore_hashing_key_location_map_get_attempts_bucket:irate1m',
+            expr: 'sum(irate(buildbarn_lossymap_hash_map_get_attempts_bucket{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (le, name)',
+            record: 'le_name:buildbarn_lossymap_hash_map_get_attempts_bucket:irate1m',
           },
           {
-            expr: 'sum(irate(buildbarn_blobstore_hashing_key_location_map_put_ignored_invalid_total{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (storage_type)',
-            record: 'storage_type:buildbarn_blobstore_hashing_key_location_map_put_ignored_invalid:irate1m',
+            expr: 'sum(irate(buildbarn_lossymap_hash_map_put_ignored_invalid_total{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (name)',
+            record: 'name:buildbarn_lossymap_hash_map_put_ignored_invalid:irate1m',
           },
           {
-            expr: 'sum(irate(buildbarn_blobstore_hashing_key_location_map_put_iterations_count{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (outcome, storage_type)',
-            record: 'outcome_storage_type:buildbarn_blobstore_hashing_key_location_map_put_iterations_count:irate1m',
+            expr: 'sum(irate(buildbarn_lossymap_hash_map_put_iterations_count{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (outcome, name)',
+            record: 'outcome_name:buildbarn_lossymap_hash_map_put_iterations_count:irate1m',
           },
           {
-            expr: 'sum(irate(buildbarn_blobstore_hashing_key_location_map_put_too_many_iterations_total{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (storage_type)',
-            record: 'storage_type:buildbarn_blobstore_hashing_key_location_map_put_too_many_iterations:irate1m',
+            expr: 'sum(irate(buildbarn_lossymap_hash_map_put_too_many_iterations_total{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (name)',
+            record: 'name:buildbarn_lossymap_hash_map_put_too_many_iterations:irate1m',
           },
           {
-            expr: 'sum(irate(buildbarn_blobstore_hashing_key_location_map_put_iterations_bucket{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (le, storage_type)',
-            record: 'le_storage_type:buildbarn_blobstore_hashing_key_location_map_put_iterations_bucket:irate1m',
+            expr: 'sum(irate(buildbarn_lossymap_hash_map_put_iterations_bucket{job="kubernetes-service-endpoints",kubernetes_service="bb-storage"}[1m])) by (le, name)',
+            record: 'le_name:buildbarn_lossymap_hash_map_put_iterations_bucket:irate1m',
           },
 
           // Rate at which tasks are processed by the scheduler.
@@ -102,7 +102,6 @@
           // how many tasks are in each of the stages.
           {
             expr: |||
-
               sum(buildbarn_builder_in_memory_build_queue_tasks_scheduled_total{job="kubernetes-service-endpoints",kubernetes_service="bb-scheduler"}) by (instance_name_prefix, platform, size_class)
               -
               sum(buildbarn_builder_in_memory_build_queue_tasks_queued_duration_seconds_count{job="kubernetes-service-endpoints",kubernetes_service="bb-scheduler"}) by (instance_name_prefix, platform, size_class)
@@ -111,7 +110,6 @@
           },
           {
             expr: |||
-
               sum(buildbarn_builder_in_memory_build_queue_tasks_queued_duration_seconds_count{job="kubernetes-service-endpoints",kubernetes_service="bb-scheduler"}) by (instance_name_prefix, platform, size_class)
               -
               sum(buildbarn_builder_in_memory_build_queue_tasks_executing_duration_seconds_count{job="kubernetes-service-endpoints",kubernetes_service="bb-scheduler"}) by (instance_name_prefix, platform, size_class)

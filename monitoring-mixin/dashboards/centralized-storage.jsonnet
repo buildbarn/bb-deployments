@@ -57,11 +57,11 @@ local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
               unit=simpledash.unitOperationsPerSecond,
               targets=[
                 simpledash.graphTarget(
-                  expr='outcome_storage_type:buildbarn_blobstore_hashing_key_location_map_get_attempts_count:irate1m{storage_type="%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr='outcome_name:buildbarn_lossymap_hash_map_get_attempts_count:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
                   legendFormat='{{outcome}}',
                 ),
                 simpledash.graphTarget(
-                  expr='storage_type:buildbarn_blobstore_hashing_key_location_map_get_too_many_attempts:irate1m{storage_type="%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr='name:buildbarn_lossymap_hash_map_get_too_many_attempts:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
                   legendFormat='TooManyAttempts',
                 ),
               ],
@@ -74,7 +74,7 @@ local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
               unit=simpledash.unitNone,
               targets=[
                 simpledash.heatmapTarget(
-                  expr='le_storage_type:buildbarn_blobstore_hashing_key_location_map_get_attempts_bucket:irate1m{storage_type="%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr='le_name:buildbarn_lossymap_hash_map_get_attempts_bucket:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
                 ),
               ],
             )
@@ -92,15 +92,15 @@ local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
               unit=simpledash.unitOperationsPerSecond,
               targets=[
                 simpledash.graphTarget(
-                  expr='storage_type:buildbarn_blobstore_hashing_key_location_map_put_ignored_invalid:irate1m{storage_type="%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr='name:buildbarn_lossymap_hash_map_put_ignored_invalid:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
                   legendFormat='IgnoredInvalid',
                 ),
                 simpledash.graphTarget(
-                  expr='outcome_storage_type:buildbarn_blobstore_hashing_key_location_map_put_iterations_count:irate1m{storage_type="%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr='outcome_name:buildbarn_lossymap_hash_map_put_iterations_count:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
                   legendFormat='{{outcome}}',
                 ),
                 simpledash.graphTarget(
-                  expr='storage_type:buildbarn_blobstore_hashing_key_location_map_put_too_many_iterations:irate1m{storage_type="%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr='name:buildbarn_lossymap_hash_map_put_too_many_iterations:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
                   legendFormat='TooManyIterations',
                 ),
               ],
@@ -113,7 +113,7 @@ local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
               unit=simpledash.unitNone,
               targets=[
                 simpledash.heatmapTarget(
-                  expr='le_storage_type:buildbarn_blobstore_hashing_key_location_map_put_iterations_bucket:irate1m{storage_type="%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr='le_name:buildbarn_lossymap_hash_map_put_iterations_bucket:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
                 ),
               ],
             )
