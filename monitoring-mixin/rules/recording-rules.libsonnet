@@ -232,7 +232,7 @@
 
           // Recording rules for the "Eviction sets" dashboard.
           {
-            expr: 'sum(rate(buildbarn_eviction_set_operations_total{job="kubernetes-service-endpoints"}[1h])) by (kubernetes_service, name, operation)',
+            expr: 'sum(rate(buildbarn_eviction_set_operations_total{job="kubernetes-service-endpoints"}[1h])) by (kubernetes_service, name, operation, pod)',
             record: 'kubernetes_service_name_operation:buildbarn_eviction_set_operations:rate1h',
           },
 
