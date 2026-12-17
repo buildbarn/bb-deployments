@@ -48,7 +48,9 @@ local simpledash = import '../lib/simpledash.libsonnet';
           unit=simpledash.unitSeconds,
           targets=[
             simpledash.graphTarget(
-              expr='sum(rate(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_sum{%s="$cluster"}[1m])) / sum(rate(buildbarn_portal_build_event_recorder_save_batch_size_sum{%s="$cluster"}[1m]))' % [$._config.clusterLabel, $._config.clusterLabel],
+              expr=(if $._config.nativeHistograms
+                    then 'sum(histogram_sum(rate(buildbarn_portal_build_event_recorder_save_batch_duration_seconds{%s="$cluster"}[1m]))) / sum(histogram_sum(rate(buildbarn_portal_build_event_recorder_save_batch_size{%s="$cluster"}[1m])))'
+                    else 'sum(rate(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_sum{%s="$cluster"}[1m])) / sum(rate(buildbarn_portal_build_event_recorder_save_batch_size_sum{%s="$cluster"}[1m]))') % [$._config.clusterLabel, $._config.clusterLabel],
               legendFormat='Seconds Per Event'
             ),
           ],
@@ -72,7 +74,9 @@ local simpledash = import '../lib/simpledash.libsonnet';
           unit=simpledash.unitNone,
           targets=[
             simpledash.graphTarget(
-              expr='sum by(status) (rate(buildbarn_portal_build_event_recorder_save_batch_size_sum{%s="$cluster"}[5m]))' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'sum by(status) (histogram_sum(rate(buildbarn_portal_build_event_recorder_save_batch_size{%s="$cluster"}[5m])))'
+                    else 'sum by(status) (rate(buildbarn_portal_build_event_recorder_save_batch_size_sum{%s="$cluster"}[5m]))') % $._config.clusterLabel,
               legendFormat='{{status}}'
             ),
           ],
@@ -84,7 +88,9 @@ local simpledash = import '../lib/simpledash.libsonnet';
           unit=simpledash.unitNone,
           targets=[
             simpledash.heatmapTarget(
-              expr='sum(increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[$__rate_interval])) by (le)' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'sum(increase(buildbarn_portal_build_event_recorder_save_batch_size{%s="$cluster"}[$__rate_interval]))'
+                    else 'sum(increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[$__rate_interval])) by (le)') % $._config.clusterLabel,
             ),
           ],
           interval='1m'
@@ -95,7 +101,9 @@ local simpledash = import '../lib/simpledash.libsonnet';
           unit=simpledash.unitNone,
           targets=[
             simpledash.heatmapTarget(
-              expr='sum(increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_bucket{%s="$cluster"}[$__rate_interval])) by (le)' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'sum(increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds{%s="$cluster"}[$__rate_interval]))'
+                    else 'sum(increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_bucket{%s="$cluster"}[$__rate_interval])) by (le)') % $._config.clusterLabel,
             ),
           ],
           interval='1m'
@@ -108,15 +116,21 @@ local simpledash = import '../lib/simpledash.libsonnet';
           unit=simpledash.unitNone,
           targets=[
             simpledash.graphTarget(
-              expr='histogram_quantile(0.25, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[5m])))' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'histogram_quantile(0.25, sum(increase(buildbarn_portal_build_event_recorder_save_batch_size{%s="$cluster"}[5m])))'
+                    else 'histogram_quantile(0.25, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[5m])))') % $._config.clusterLabel,
               legendFormat='P25'
             ),
             simpledash.graphTarget(
-              expr='histogram_quantile(0.5, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[5m])))' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'histogram_quantile(0.5, sum(increase(buildbarn_portal_build_event_recorder_save_batch_size{%s="$cluster"}[5m])))'
+                    else 'histogram_quantile(0.5, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[5m])))') % $._config.clusterLabel,
               legendFormat='P50'
             ),
             simpledash.graphTarget(
-              expr='histogram_quantile(0.75, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[5m])))' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'histogram_quantile(0.75, sum(increase(buildbarn_portal_build_event_recorder_save_batch_size{%s="$cluster"}[5m])))'
+                    else 'histogram_quantile(0.75, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_size_bucket{%s="$cluster"}[5m])))') % $._config.clusterLabel,
               legendFormat='P75'
             ),
           ],
@@ -128,11 +142,15 @@ local simpledash = import '../lib/simpledash.libsonnet';
           unit=simpledash.unitSeconds,
           targets=[
             simpledash.graphTarget(
-              expr='histogram_quantile(0.95, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_bucket{%s="$cluster"}[5m])))' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'histogram_quantile(0.95, sum(increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds{%s="$cluster"}[5m])))'
+                    else 'histogram_quantile(0.95, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_bucket{%s="$cluster"}[5m])))') % $._config.clusterLabel,
               legendFormat='P95'
             ),
             simpledash.graphTarget(
-              expr='histogram_quantile(0.99, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_bucket{%s="$cluster"}[5m])))' % $._config.clusterLabel,
+              expr=(if $._config.nativeHistograms
+                    then 'histogram_quantile(0.99, sum(increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds{%s="$cluster"}[5m])))'
+                    else 'histogram_quantile(0.99, sum by(le) (increase(buildbarn_portal_build_event_recorder_save_batch_duration_seconds_bucket{%s="$cluster"}[5m])))') % $._config.clusterLabel,
               legendFormat='P99'
             ),
           ],

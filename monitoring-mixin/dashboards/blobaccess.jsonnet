@@ -87,7 +87,9 @@ local show_row(title, create_graph) =
             unit=simpledash.unitSeconds,
             targets=[
               simpledash.heatmapTarget(
-                expr='sum(backend_type_kubernetes_service_le_operation_storage_type:buildbarn_blobstore_blob_access_operations_duration_seconds_bucket:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",operation="%s",storage_type="%s",%s="$cluster"}) by (le)' % [storageType, operation, storageType, $._config.clusterLabel],
+                expr=(if $._config.nativeHistograms
+                      then 'sum(backend_type_kubernetes_service_operation_storage_type:buildbarn_blobstore_blob_access_operations_duration_seconds:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",operation="%s",storage_type="%s",%s="$cluster"})'
+                      else 'sum(backend_type_kubernetes_service_le_operation_storage_type:buildbarn_blobstore_blob_access_operations_duration_seconds_bucket:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",operation="%s",storage_type="%s",%s="$cluster"}) by (le)') % [storageType, operation, storageType, $._config.clusterLabel],
               ),
             ],
           ),
@@ -102,7 +104,9 @@ local show_row(title, create_graph) =
             unit=simpledash.unitBytes,
             targets=[
               simpledash.heatmapTarget(
-                expr='sum(backend_type_kubernetes_service_le_operation_storage_type:buildbarn_blobstore_blob_access_operations_blob_size_bytes_bucket:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",operation="%s",storage_type="%s",%s="$cluster"}) by (le)' % [storageType, operation, storageType, $._config.clusterLabel],
+                expr=(if $._config.nativeHistograms
+                      then 'sum(backend_type_kubernetes_service_operation_storage_type:buildbarn_blobstore_blob_access_operations_blob_size_bytes:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",operation="%s",storage_type="%s",%s="$cluster"})'
+                      else 'sum(backend_type_kubernetes_service_le_operation_storage_type:buildbarn_blobstore_blob_access_operations_blob_size_bytes_bucket:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",operation="%s",storage_type="%s",%s="$cluster"}) by (le)') % [storageType, operation, storageType, $._config.clusterLabel],
               ),
             ],
           ),
@@ -117,7 +121,9 @@ local show_row(title, create_graph) =
             unit=simpledash.unitNone,
             targets=[
               simpledash.heatmapTarget(
-                expr='sum(backend_type_kubernetes_service_le_storage_type:buildbarn_blobstore_blob_access_operations_find_missing_batch_size_bucket:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",storage_type="%s",%s="$cluster"}) by (le)' % [storageType, storageType, $._config.clusterLabel],
+                expr=(if $._config.nativeHistograms
+                      then 'sum(backend_type_kubernetes_service_storage_type:buildbarn_blobstore_blob_access_operations_find_missing_batch_size:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",storage_type="%s",%s="$cluster"})'
+                      else 'sum(backend_type_kubernetes_service_le_storage_type:buildbarn_blobstore_blob_access_operations_find_missing_batch_size_bucket:irate1m{backend_type=~"$%s_backend_type",kubernetes_service=~"$kubernetes_service",storage_type="%s",%s="$cluster"}) by (le)') % [storageType, storageType, $._config.clusterLabel],
               ),
             ],
           ),

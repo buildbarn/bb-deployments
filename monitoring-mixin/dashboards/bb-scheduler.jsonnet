@@ -122,7 +122,9 @@ local prettifyPlatform(expr) =
               unit=simpledash.unitSeconds { decimals: 0 },
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(instance_name_prefix_le_platform_size_class:buildbarn_builder_in_memory_build_queue_tasks_%s_duration_seconds_bucket:irate1m{instance_name_prefix=~"$instance_name_prefix",platform=~\'$platform\',%s="$cluster"}) by (le)' % [std.asciiLower(stage), $._config.clusterLabel],
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(instance_name_prefix_platform_size_class:buildbarn_builder_in_memory_build_queue_tasks_%s_duration_seconds:irate1m{instance_name_prefix=~"$instance_name_prefix",platform=~\'$platform\',%s="$cluster"})'
+                        else 'sum(instance_name_prefix_le_platform_size_class:buildbarn_builder_in_memory_build_queue_tasks_%s_duration_seconds_bucket:irate1m{instance_name_prefix=~"$instance_name_prefix",platform=~\'$platform\',%s="$cluster"}) by (le)') % [std.asciiLower(stage), $._config.clusterLabel],
                 ),
               ],
             )
@@ -139,7 +141,9 @@ local prettifyPlatform(expr) =
               unit=simpledash.unitNone,
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(instance_name_prefix_le_platform_size_class:buildbarn_builder_in_memory_build_queue_tasks_executing_retries_bucket:irate1m{instance_name_prefix=~"$instance_name_prefix",platform=~\'$platform\',%s="$cluster"}) by (le)' % $._config.clusterLabel,
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(instance_name_prefix_platform_size_class:buildbarn_builder_in_memory_build_queue_tasks_executing_retries:irate1m{instance_name_prefix=~"$instance_name_prefix",platform=~\'$platform\',%s="$cluster"})'
+                        else 'sum(instance_name_prefix_le_platform_size_class:buildbarn_builder_in_memory_build_queue_tasks_executing_retries_bucket:irate1m{instance_name_prefix=~"$instance_name_prefix",platform=~\'$platform\',%s="$cluster"}) by (le)') % $._config.clusterLabel,
                 ),
               ],
             ),

@@ -74,7 +74,9 @@ local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
               unit=simpledash.unitNone,
               targets=[
                 simpledash.heatmapTarget(
-                  expr='le_name:buildbarn_lossymap_hash_map_get_attempts_bucket:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr=(if $._config.nativeHistograms
+                        then 'name:buildbarn_lossymap_hash_map_get_attempts:irate1m{name="KeyLocationMap:%s",%s="$cluster"}'
+                        else 'le_name:buildbarn_lossymap_hash_map_get_attempts_bucket:irate1m{name="KeyLocationMap:%s",%s="$cluster"}') % [storageType, $._config.clusterLabel],
                 ),
               ],
             )
@@ -113,7 +115,9 @@ local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
               unit=simpledash.unitNone,
               targets=[
                 simpledash.heatmapTarget(
-                  expr='le_name:buildbarn_lossymap_hash_map_put_iterations_bucket:irate1m{name="KeyLocationMap:%s",%s="$cluster"}' % [storageType, $._config.clusterLabel],
+                  expr=(if $._config.nativeHistograms
+                        then 'name:buildbarn_lossymap_hash_map_put_iterations:irate1m{name="KeyLocationMap:%s",%s="$cluster"}'
+                        else 'le_name:buildbarn_lossymap_hash_map_put_iterations_bucket:irate1m{name="KeyLocationMap:%s",%s="$cluster"}') % [storageType, $._config.clusterLabel],
                 ),
               ],
             )
