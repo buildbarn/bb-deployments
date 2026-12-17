@@ -16,5 +16,7 @@
     timerange: 'now-3h',
     // Share cursor by default.
     shareCrosshair: true,
+    // Enables native histograms.
+    nativeHistograms: false,
   },
 }

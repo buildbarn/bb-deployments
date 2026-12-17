@@ -131,7 +131,9 @@ local simpledash = import 'simpledash.libsonnet';
           unit=simpledash.unitSeconds,
           targets=[
             simpledash.heatmapTarget(
-              expr='sum(grpc_method_grpc_service_kubernetes_service_le:grpc_%s_handling_seconds_bucket:irate1m{grpc_method=~"$grpc_method",grpc_service=~"$grpc_service",kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)' % [side, config.clusterLabel],
+              expr=(if config.nativeHistograms
+                    then 'sum(grpc_method_grpc_service_kubernetes_service:grpc_%s_handling_seconds:irate1m{grpc_method=~"$grpc_method",grpc_service=~"$grpc_service",kubernetes_service=~"$kubernetes_service",%s="$cluster"})'
+                    else 'sum(grpc_method_grpc_service_kubernetes_service_le:grpc_%s_handling_seconds_bucket:irate1m{grpc_method=~"$grpc_method",grpc_service=~"$grpc_service",kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)') % [side, config.clusterLabel],
             ),
           ],
         ),

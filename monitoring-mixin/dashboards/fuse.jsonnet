@@ -63,7 +63,9 @@ local simpledash = import '../lib/simpledash.libsonnet';
               unit=simpledash.unitSeconds { decimals: 0 },
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(kubernetes_service_le_operation_status_code:buildbarn_fuse_raw_file_system_operations_duration_seconds_bucket:irate1m{kubernetes_service=~"$kubernetes_service",operation=~"$operation",status_code=~"$status_code",%s="$cluster"}) by (le)' % $._config.clusterLabel,
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(kubernetes_service_operation_status_code:buildbarn_fuse_raw_file_system_operations_duration_seconds:irate1m{kubernetes_service=~"$kubernetes_service",operation=~"$operation",status_code=~"$status_code",%s="$cluster"})'
+                        else 'sum(kubernetes_service_le_operation_status_code:buildbarn_fuse_raw_file_system_operations_duration_seconds_bucket:irate1m{kubernetes_service=~"$kubernetes_service",operation=~"$operation",status_code=~"$status_code",%s="$cluster"}) by (le)') % $._config.clusterLabel,
                 ),
               ],
             ),

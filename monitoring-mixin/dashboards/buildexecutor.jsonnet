@@ -37,7 +37,9 @@ local stages = ['FetchingInputs', 'Running', 'UploadingOutputs'];
               unit=simpledash.unitSeconds { decimals: 0 },
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(kubernetes_service_le_stage:buildbarn_builder_build_executor_duration_seconds_bucket:irate1m{kubernetes_service=~"$kubernetes_service",stage="%s",%s="$cluster"}) by (le)' % [stage, $._config.clusterLabel],
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(kubernetes_service_stage:buildbarn_builder_build_executor_duration_seconds:irate1m{kubernetes_service=~"$kubernetes_service",stage="%s",%s="$cluster"})'
+                        else 'sum(kubernetes_service_le_stage:buildbarn_builder_build_executor_duration_seconds_bucket:irate1m{kubernetes_service=~"$kubernetes_service",stage="%s",%s="$cluster"}) by (le)') % [stage, $._config.clusterLabel],
                 ),
               ],
             )
@@ -49,7 +51,9 @@ local stages = ['FetchingInputs', 'Running', 'UploadingOutputs'];
               unit=simpledash.unitSeconds { decimals: 0 },
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(kubernetes_service_le:buildbarn_builder_build_executor_virtual_execution_duration_bucket:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)' % $._config.clusterLabel,
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(kubernetes_service:buildbarn_builder_build_executor_virtual_execution_duration:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"})'
+                        else 'sum(kubernetes_service_le:buildbarn_builder_build_executor_virtual_execution_duration_bucket:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)') % $._config.clusterLabel,
                 ),
               ],
             ),
@@ -64,7 +68,9 @@ local stages = ['FetchingInputs', 'Running', 'UploadingOutputs'];
               unit=r[2],
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(kubernetes_service_le:buildbarn_builder_build_executor_posix_%s_bucket:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)' % [r[1], $._config.clusterLabel],
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(kubernetes_service:buildbarn_builder_build_executor_posix_%s:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"})'
+                        else 'sum(kubernetes_service_le:buildbarn_builder_build_executor_posix_%s_bucket:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)') % [r[1], $._config.clusterLabel],
                 ),
               ],
             )
@@ -94,7 +100,9 @@ local stages = ['FetchingInputs', 'Running', 'UploadingOutputs'];
               unit=r[2],
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(kubernetes_service_le:buildbarn_builder_build_executor_file_pool_%s_bucket:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)' % [r[1], $._config.clusterLabel],
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(kubernetes_service:buildbarn_builder_build_executor_file_pool_%s:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"})'
+                        else 'sum(kubernetes_service_le:buildbarn_builder_build_executor_file_pool_%s_bucket:irate1m{kubernetes_service=~"$kubernetes_service",%s="$cluster"}) by (le)') % [r[1], $._config.clusterLabel],
                 ),
               ],
             )
@@ -110,7 +118,9 @@ local stages = ['FetchingInputs', 'Running', 'UploadingOutputs'];
               unit=r[3],
               targets=[
                 simpledash.heatmapTarget(
-                  expr='sum(kubernetes_service_le_operation:buildbarn_builder_build_executor_file_pool_operations_%s_bucket:irate1m{kubernetes_service=~"$kubernetes_service",operation="%s",%s="$cluster"}) by (le)' % [r[1], r[2], $._config.clusterLabel],
+                  expr=(if $._config.nativeHistograms
+                        then 'sum(kubernetes_service_operation:buildbarn_builder_build_executor_file_pool_operations_%s:irate1m{kubernetes_service=~"$kubernetes_service",operation="%s",%s="$cluster"})'
+                        else 'sum(kubernetes_service_le_operation:buildbarn_builder_build_executor_file_pool_operations_%s_bucket:irate1m{kubernetes_service=~"$kubernetes_service",operation="%s",%s="$cluster"}) by (le)') % [r[1], r[2], $._config.clusterLabel],
                 ),
               ],
             )
