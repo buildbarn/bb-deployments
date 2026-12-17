@@ -21,6 +21,7 @@ local util = grafonnet.util;
         variable.datasource.new(name='DS_PROMETHEUS', type='prometheus')
         + variable.datasource.generalOptions.withLabel(value='Datasource'),
         variable.query.new(name='cluster', query='label_values(up{job="%(jobName)s"}, %(clusterLabel)s)' % config)
+        + variable.query.withDatasource('prometheus', '${DS_PROMETHEUS}')
         + (
           if config.enableMultiCluster
           then variable.query.generalOptions.showOnDashboard.withLabelAndValue()
