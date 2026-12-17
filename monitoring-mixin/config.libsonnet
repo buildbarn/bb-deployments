@@ -10,6 +10,8 @@
     // Default cluster label for filtering by cluster,
     // i.e. `<query>{<clusterLabel>="$cluster"}`.
     clusterLabel: 'cluster',
+    // Buildbarn job name.
+    jobName: 'buildbarn',
     // Default time range.
     timerange: 'now-3h',
     // Share cursor by default.
