@@ -1,7 +1,7 @@
 local simpledash = import '../lib/simpledash.libsonnet';
 
 {
-  dashboards+:: {
+  grafanaDashboards+:: {
     'bb-portal-overview.json': simpledash.dashboard(
       'BB Portal Overview',
       templates=[],

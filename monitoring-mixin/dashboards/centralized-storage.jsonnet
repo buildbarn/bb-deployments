@@ -23,7 +23,7 @@ local showRetentionRow(title, targetMetric, targetLegendFormat, clusterLabel) =
   );
 
 {
-  dashboards+:: {
+  grafanaDashboards+:: {
     'centralized-storage.json': simpledash.dashboard(
       title='Centralized storage',
       templates=[],

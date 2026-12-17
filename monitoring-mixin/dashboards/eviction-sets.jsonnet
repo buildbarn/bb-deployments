@@ -1,7 +1,7 @@
 local simpledash = import '../lib/simpledash.libsonnet';
 
 {
-  dashboards+:: {
+  grafanaDashboards+:: {
     'eviction-sets.json': simpledash.dashboard(
       title='Eviction sets',
       templates=[

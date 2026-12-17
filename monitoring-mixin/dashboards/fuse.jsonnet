@@ -2,7 +2,7 @@ local simpledash = import '../lib/simpledash.libsonnet';
 
 {
 
-  dashboards+:: {
+  grafanaDashboards+:: {
     'fuse.json': simpledash.dashboard(
       title='FUSE',
       templates=[

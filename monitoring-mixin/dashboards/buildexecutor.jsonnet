@@ -3,7 +3,7 @@ local simpledash = import '../lib/simpledash.libsonnet';
 local stages = ['FetchingInputs', 'Running', 'UploadingOutputs'];
 
 {
-  dashboards+:: {
+  grafanaDashboards+:: {
     'buildexecutor.json': simpledash.dashboard(
       title='BuildExecutor',
       templates=[
