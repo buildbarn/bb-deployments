@@ -46,10 +46,16 @@ local simpledash = import '../lib/simpledash.libsonnet';
         for set in [
           'AuthorizationHeaderParser',
           'CachingDirectoryFetcher',
-          'DataIntegrityValidationCache',
+          'CDCParameterCache',
+          'ChunkCache',
+          'ChunkMappingCache',
           'ExistenceCachingBlobAccess',
           'HardlinkingFileFetcher',
           'QueuedBlobReplicator',
+          'ReadCanaryingBlobAccess',
+          'remote_authenticator',
+          'remote_authorizer',
+          'SystemAuthenticator',
         ]
       ],
       config=$._config,
